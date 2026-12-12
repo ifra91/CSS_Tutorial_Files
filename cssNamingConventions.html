@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naming Conventions</title>
+    <style>
+        :root{
+            --main-color: #cae6ee;
+            --primary-color: #86d5f2;
+            --secondary-color: #3f5a9e;
+            --main-color-text:#f0f0f0;
+            --padding: 10px;
+        }
+        .header{
+            background-color: var(--secondary-color);
+            color: var(--main-color-text);
+            padding: var(--padding);
+            height: 10vh;
+        }
+        .card{
+            --card-bg:white;
+        }
+        .dark{
+            --main-color: #fff;
+        }
+        .polygon-box{
+            width: 100px;
+            height: 100px;
+            clip-path: polygon(0 0, 100% 0, 100% 100%);
+            background-color: rgb(127, 127, 232);
+            border: 1px solid var(--main-color);
+        }
+    </style>
+</head>
+<body>
+    <!--BEM Block Element Modifier-->
+
+    <header class="header">
+        <logo class="header__logo"></logo>
+        <nav class="header__nav header__nav--links">
+            <a href="#"></a>
+            <a href="#"></a>
+        </nav>
+    </header>
+
+    <!--kebab-case-- most commonly used-->
+    <section class="hero-section">
+        <div class="hero-image"></div>
+        <div class="hero-content"></div>
+    </section>
+
+    <!--camel-case-->
+    <section class="mainSection">
+        <div class="card">
+            <div class="card__title">
+        </div>
+    </section>
+
+    <br>
+    <!--Clippping and Masking-->
+    <section class="products-section">
+        <div class="polygon-box"></div>
+    </section>
+
+    
+</body>
+</html>

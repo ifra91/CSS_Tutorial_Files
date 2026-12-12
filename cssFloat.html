@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Float</title>
+    <style>
+        .container{
+            width:200px;
+            height:200px;
+            border: 1px solid black;
+            background-color: skyblue;
+            float:right;
+        }
+        img{
+            width:250px;
+            height:250px;
+        }
+        .box{
+            width: 70px;
+
+        }
+        .float-left{
+            float: left;
+        }
+        .float-right{
+            float: right;
+        }
+        .clear-both{
+            clear: both;
+        }
+        .clear-right{
+            clear: right;
+        }
+        .clear-left{
+            clear: left;
+        }
+        .box{
+            width: 100px;
+            height: 100px;
+            position: absolute;
+            border:1px solid transparent;
+        }
+        .red{
+            background-color: salmon;
+            top: 5px;
+            left: 5px;
+            z-index:2;
+        }
+        .blue{
+            background-color: rgb(114, 177, 250);
+            top: 20px;
+            left: 30px;
+            z-index:3;
+        }
+        .green{
+            background-color: rgb(116, 240, 151);
+            top: 130px;
+            left: 150px;
+            z-index:7;
+        }
+        .yellow{
+            background-color: rgb(251, 240, 154);
+            top: 110px;
+            left: 120px;
+            z-index:6;
+        }
+        .pink{
+            background-color: rgb(244, 171, 215);
+            top: 50px;
+            left: 60px;
+            z-index:4;
+        }
+        .purple{
+            background-color: rgb(196, 154, 255);
+            top: 70px;
+            left: 80px;
+            z-index:5;
+        }
+        .main{
+            width:100%;
+            height: 400px;
+            position:relative;
+            border: 1px solid gray;
+        }
+    </style>
+</head>
+<body>
+    <!--Float-->
+    <h2>Float</h2>
+    <div class="container">
+    </div>
+    <p>Float Left : Lorem Ipsum is simply dummy text of 
+    the printing and typesetting industry. Lorem Ipsum 
+    has been the industry's standard dummy text ever 
+    since 1966, when designers at Letraset and James 
+    Mosley, the librarian at St Bride Printing Library in 
+    London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset's Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft Word including versions of Lorem Ipsum.</p>
+   
+    <!--clear-->
+    <div class="clear-right"></div>
+    
+    <div class="float-left">
+        <img src="image/image_3ef7dac3.jpg">
+    </div>
+
+    <div class="float-right">
+        <img src="image/image_3ef7dac3.jpg">
+    </div>
+
+    <!--Clear-->
+    <div class="clear-both"></div>
+    <img class="float-left" src="image/Gemini_Generated_Image_xylrs1xylrs1xylr.png">
+
+    <!--Clear-->
+    <p>Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical literature, discovered the undoubtable source. Lorem Ipsum comes from sections 1.10.32 and 1.10.33 of "de Finibus Bonorum et Malorum" (The Extremes of Good and Evil) by Cicero, written in 45 BC. This book is a treatise on the theory of ethics, very popular during the Renaissance. The first line of Lorem Ipsum, "Lorem ipsum dolor sit amet..", comes from a line in section 1.10.32.</p>
+    <div class="clear-left"></div>
+    
+    <!--float-right-->
+    <img class="float-right" src="image/image_3ef7dac3.jpg">
+    <p>It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English. Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a search for 'lorem ipsum' will uncover many web sites still in their infancy. Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like).</p>
+    
+    <!--Clear-->
+    <p class="clear-right">It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English. Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a search for 'lorem ipsum' will uncover many web sites still in their infancy. Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like).</p>
+
+    <!--z-index-->
+
+    <div class="main">
+        <div class="box red">z-index: 2</div>
+        <div class="box blue">z-index: 3</div>
+        <div class="box green">z-index: 7</div>
+        <div class="box yellow">z-index: 6</div>
+        <div class="box pink">z-index: 4</div>
+        <div class="box purple">z-index: 5</div>
+    </div>
+
+
+</body>
+
+</html>

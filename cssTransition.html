@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Transition</title>
+    <style>
+        .block{
+            width: 100px;
+            height:100px;
+            margin:20px;
+        }
+        /* short-hand property  */
+        .box{
+            background-color: salmon;
+            transition: all 1s infinite ease-in-out transform 2s;
+        }
+        .box:hover{
+            background-color: goldenrod;
+            transform: scale(1.3);
+        }
+
+        /*Transition Property all/color/bg*/
+        .all{
+            background-color: rgb(255, 207, 179);
+            transition-property: all;
+            transition-timing-function: ease-in-out;
+            transition-duration: 1s;
+        }
+        .all:hover{
+            background-color: rgb(151, 234, 151);
+            transform: scale(1.3);
+        }
+
+        .bg{
+            background-color: skyblue;
+            transition-property: background-color;
+            transition-duration: 4s;
+            transition-timing-function: linear;
+            transition-delay: 1s;
+        }
+        .bg:hover{
+            background-color: pink;
+            transform: scale(1.5);
+        }
+
+        .transform{
+            background-color: lightseagreen;
+            transition-property: transform;
+            transition-duration: 1s;
+        }
+        .transform:hover{
+            background-color: pink;
+            transform: rotate(45deg);
+        }
+
+        .opacity{
+            background-color: lightsalmon;
+            transition-property:opacity;
+            transition-duration: 2s;
+        }
+        .opacity:hover{
+            opacity: 0.4;
+        }
+        
+        /* Transition Duration */
+        .box-b{
+            background-color: lightcoral;
+            margin: 20px;
+            display: inline-block;
+            transition-property: transform;
+            transition-duration: 2s;
+            transition-delay: 1s;
+        }
+        .slow{
+            transition-duration: 0.5s;
+        }
+        .fast{
+            transition-duration: 500ms
+        }
+        .box-b:hover{
+            transform: scale(1.5);
+        }
+
+        /* transition-timing-function */
+        .linear{ transition-timing-function: linear;}
+        .ease{transition-timing-function: ease;}
+        .ease-in{transition-timing-function: ease-in;}
+        .ease-out{transition-timing-function: ease-out;}
+        .ease-in-out{transition-timing-function: ease-in-out;}
+        .bezier{transition-timing-function: cubic-bezier(0.68, -0.55, 0.265, 1.55);}
+        .steps{transition-timing-function: steps(5);}
+
+        .box-b:hover{
+            transform: translateX(300px);
+        }
+
+        /* Transition Delay */
+        .box-c{
+            background-color: rgb(99, 243, 243);
+            transition-property: transform;
+            transition-duration: 3s;
+            transition-timing-function: ease-in-out;
+        }
+        .delay0{
+            transition-delay: 0s;
+        }
+        .delay1{
+            transition-delay: 1s;
+        }
+        .box-c:hover{
+            transform: scale(1.5);
+        }
+
+        /*Animation Property*/
+        /*animation shorthand*/
+
+        .box-a{
+            background-color: skyblue;
+            animation-name: move;
+            animation-duration: 5s;
+            animation-timing-function: ease-in;
+            animation-delay: 1s;
+            animation-iteration-count: 0;
+            animation-direction: reverse;
+            animation-fill-mode: none;
+            animation-play-state:running;
+        }
+        @keyframes move{
+            0% {transform:translateX(0); background-color: rgb(241, 160, 151);}
+            50% {transform:translateX(400px); background-color: rgb(110, 228, 236);}
+            100% {transform:translateX(0); background-color: rgb(166, 241, 151);}
+        }
+
+    </style>
+</head>
+<body>
+    
+    <h2>Transition Properties</h2>
+
+    <div class="block all"></div>
+    <div class="block box"></div>
+    <div class="block bg"></div>
+    <div class="block transform"></div>
+    <div class="block opacity"></div>
+
+    <div class="block box-b"></div>
+
+    
+        <div class="block box-b linear">linear</div>
+        <div class="block box-b ease">ease</div>
+        <div class="block box-b ease-in">ease-in</div>
+        <div class="block box-b ease-out">ease-out</div>
+        <div class="block box-b bezier">cubic-bezier</div>
+        <div class="block box-b steps">steps(5)</div>
+
+        <div class="block box-c delay0">delay0</div>
+        <div class="block box-c delay1">delay1</div>
+
+
+  
+
+    <div class="block box-a move"></div>
+    
+
+</body>
+</html>

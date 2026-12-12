@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Animation</title>
+    <style>
+        /* Animation Properties */
+        .block{
+            width: 100px;
+            height: 100px;
+            border: 1px solid;
+        }
+        .box{
+            background-color: coral;
+            animation-name: moveBox;
+            animation-duration: 5s;
+            animation-timing-function: ease;
+            animation-iteration-count: 1;
+            animation-delay: 1s;
+            animation-fill-mode: both;
+            animation-play-state: paused;
+        }
+
+        /* animation steps */
+        @keyframes moveBox{
+            0% {transform: translate(50px, 100px); background-color: rgb(36, 45, 141);}
+            25% {transform: translate(100px,200px); background-color: rgb(144, 188, 238);}
+            50% {transform: translate(200px,250px); background-color: lightgreen;}
+            75% {transform: translate(250px,300px); background-color: rgb(238, 224, 144);}
+            100% {transform: translate(300px,350px); background-color: coral;}
+        }
+
+        /* shorthand example */
+        .box-a{
+            background-color: rgb(36, 45, 141);
+            animation: moveBox 3s ease-in-out 1s infinite alternate backwards paused;
+        }
+
+        /* Transform Functions */
+
+        /* Animation-name Function */
+        .box-b{
+            animation-duration: 3s;
+            animation-iteration-count: 4;
+            background-color: rgb(198, 137, 184);
+            margin: 10px;
+            display: inline-block;
+        }
+        .move{
+            animation-name: move;
+        }
+        .fade{
+            animation-name: fadeIn;
+        }
+        .rotate{
+            animation-name: rotateBox;
+        }
+        @keyframes move{
+            0% {transform: translateX(0);}
+            100% {transform: translateX(200px);}
+        }
+        @keyframes fadeIn{
+            0% { opacity: 0;}
+            100% { opacity: 1;}
+
+        }
+        @keyframes rotateBox{
+            0% {transform : rotateX(0deg);}
+            100% {transform : rotateX(360deg);}
+        }
+
+        /* animation-duration Examples */
+        .box-c{
+            animation-name: move;
+            animation-iteration-count: 1;
+            background-color: rgb(107, 107, 223);
+            margin:10px;
+            display: inline-block ;
+        }
+        .slow{
+            animation-duration: 3s;
+        }
+        .fast{
+            animation-duration: 1500ms;
+        }
+        @keyframes move {
+            0% {transform : translateX(0);}
+            100% {transform : translateX(200px);}
+        }
+        /* animation-timing-function examples */
+        .box-d{
+            width: 100px;
+            height: 40px;
+            background-color: skyblue;
+            animation-name: moveNew;
+            animation-duration: 3s;
+            animation-iteration-count: 3;
+        }
+        .linear{
+            animation-timing-function: linear;
+        }
+        .ease{
+            animation-timing-function: ease;
+        }
+        .ease-in{
+            animation-timing-function: ease-in;
+        }
+        .ease-out{
+            animation-timing-function: ease-out;
+        }
+        .ease-in-out{
+            animation-timing-function: ease-in-out;
+        }
+        .bezier{
+            animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        @keyframes moveNew{
+            0% {transform: translateX(0);}
+            100% {transform: translateX(300px);}
+        }
+        /* animation-delay */
+        .box-e{
+            width: 100px;
+            height: 100px;
+            margin: 10px;
+            display: inline-block;
+            background-color: lightseagreen;
+            animation-name: move-a;
+            animation-duration: 2s;
+            animation-iteration-count: 1;
+        }
+        .delay0{
+            animation-delay:0s;
+        }
+        .delay1{
+            animation-delay:1s;
+        }
+        /* @keyframes move-a{
+            0% {transform : translateX(0);}
+            100%{transform : translateX(200px);}
+        } */
+        .once{
+            animation-iteration-count: 1;
+        }
+        .twice{
+            animation-iteration-count: 2;
+        }
+        .infinite{
+            animation-iteration-count: infinite;
+        }
+        /* animation-direction Examples */
+        .normal{ animation-direction: normal;}
+        .reverse{ animation-direction:reverse; }
+        .alternate{ animation-direction: alternate; }
+        .alternate-reverse{ animation-direction: alternate-reverse; }
+
+        @keyframes move-a{
+            0% { transform: translateX(0); background-color: lightcoral;}
+            100% { transform: translateX(200px); background-color: lightgreen;}
+        }
+        /* animation-fill-mode Examples */
+        .none{ animation-fill-mode: none;}
+        .forwards{ animation-fill-mode: forwards;}
+        .backwards{ animation-fill-mode: backwards;}
+        .both{ animation-fill-mode: both;}
+
+        /* animation-play-state Examples */
+        .running{
+            animation-play-state : running;
+        }
+        .paused{
+            animation-play-state: paused;
+        }
+
+        /* Transform functions */
+        img{
+            width:100px;
+            height:100px;   
+        }
+        .football{
+            animation-name: animationNew;
+            animation-duration: 5s;
+            animation-delay: 1s;
+            animation-iteration-count: 5;
+            border-radius: 50%;
+            animation-timing-function: ease-in;
+        }
+        @keyframes animationNew{
+            0%{transform: translate(0px, 200px);} /*translate(x,y)*/
+            25%{transform: translate(300px, 400px);}
+            50%{transform: translate(200px, 100px);}
+            100%{transform: translate(50px, 0px);}
+        }
+
+        .box-f{
+            margin:50px;
+            animation-name: boxNew;
+            animation-duration: 4s;
+            animation-delay:1s;
+            animation-iteration-count: 3;
+            animation-fill-mode: both;
+            background-color: lightseagreen;
+            width:100px;
+            height:100px;  
+        }
+        @keyframes boxNew{
+            /* 0%{transform: skew(20deg, 10deg);}
+            50%{transform: skew(40deg, 30deg);}
+            100%{transform: skew(50deg, 40deg);} */
+
+            /* 0%{transform: skewX(20deg);}
+            100%{transform: skewX(40deg);} */
+
+            /* 0%{transform : skewY(10deg)} */
+            /* 100%{transform : skewY(60deg)} */
+
+            /* 0%{transform: matrix(1, 0.5, -0.5, 1, 50, 100);} */
+
+            /* 0%{transform:perspective(500px) rotateX(45deg);} */
+            /* 0%{transform: rotateX(180deg);} */
+            /* 0%{transform: rotateY(145deg);} */
+
+            /* 0%, 100%{transform:translate(0,0);}
+            25%{transform:translate(200px,0);}
+            50%{transform:translate(200px,200px);}
+            75% {transform:translate(0,200px);} */
+        }
+
+        .gif-box{
+            margin:20px;
+            padding:20px;
+            width:200px;
+            height:200px;
+            border: 1px solid black;
+            display:inline-block;
+            position:relative;
+        }
+        .circle{
+            width:100px;
+            height:100px;
+            border-radius: 50%;
+            background-color: palevioletred;
+            animation-name: gif-anime;
+            /* animation-iteration-count: infinite; */
+            animation-duration: 1s;
+            animation-timing-function: ease-in-out;
+            position: absolute;
+            top: 10px;
+            right:20px;
+
+            z-index: -1;  
+        }
+        .circle-2{
+            width:70px;
+            height:70px;
+            border-radius: 50%;
+            background-color: rgb(255, 162, 69);
+            animation-name: gif-anime;
+            /* animation-iteration-count: infinite; */
+            animation-duration: 1s;
+            animation-timing-function: ease-in-out;
+            position:absolute;
+            top: 40px;
+            left:40px;
+        }
+        .square{
+            width:100px;
+            height:100px;
+            clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+            background-color: rgb(44, 192, 242);
+            animation-name: gif-anime;
+            /* animation-iteration-count: infinite; */
+            animation-duration: 1s;
+            animation-timing-function: ease-in-out;
+            position:absolute;
+            right:40px;
+            bottom:50px;
+        }
+        .triangle{
+            width:100px;
+            height:100px;
+            clip-path: polygon(0% 0%, 100% 100%, 0% 100%);
+            background-color: rgb(57, 155, 159);
+            animation-name: gif-anime;
+            /* animation-iteration-count: infinite; */
+            animation-duration: 1s;
+            animation-timing-function: ease-in-out;
+            position:absolute;
+            bottom:30px;
+            left:50px;
+
+        }
+        .gif-box img{
+            z-index:2;
+            position:absolute;
+            top:60px;
+            right:70px;
+            background-blend-mode: difference;
+        }
+        @keyframes gif-anime{
+            0%{transform:scale(1.5)}
+        }
+        
+
+        
+    </style>
+</head>
+<body>
+    <!-- <div class="block box"></div> -->
+    <!-- <div class="block box-a"></div> -->
+    <!-- <div class="block box-b move"></div>
+    <div class="block box-b fade"></div> 
+    <div class="block box-b rotate"></div>  -->
+
+    <!-- <div class="block box-c move slow"></div>
+    <div class="block box-c move fast"></div> -->
+
+    <!-- <div class="box-d linear">linear</div> -->
+    <!-- <div class="box-d ease">ease</div> -->
+    <!-- <div class="box-d ease-in">ease-in</div> -->
+    <!-- <div class="box-d ease-out">ease-out</div> -->
+    <!-- <div class="box-d ease-in-out">ease-in-out</div> -->
+    <!-- <div class="box-d cubic-bezier">cubic-bezier</div> -->
+
+    <!-- <div class="box-e delay0">delay 0</div>
+    <div class="box-e delay1">delay 1</div> -->
+
+    <!-- <div class="box-e once">1</div>
+    <div class="box-e twice">2</div>
+    <div class="box-e infinite">Infinite</div> -->
+
+    <!-- <div class="box-e normal">normal</div> -->
+    <!-- <div class="box-e reverse">reverse</div> -->
+    <!-- <div class="box-e alternate">alternate</div> -->
+    <!-- <div class="box-e alternate-reverse">alt-rev</div> -->
+    
+    <!-- <div class="box-e none">none</div> -->
+    <!-- <div class="box-e forwards">forwards</div> -->
+    <!-- <div class="box-e forwards">backwards</div> -->
+    <!-- <div class="box-e forwards">both</div> -->
+
+    <!-- <div class="box-e running">running</div> -->
+    <!-- <div class="box-e paused">paused</div> -->
+
+    <!--All Transform Functions-->
+    <!-- <div class="football">
+        <img src="image/football.jpg">
+    </div> -->
+
+    <div class="gif-box">
+        <div class="circle"></div>
+        <div class="circle-2"></div>
+        <div class="square"></div>
+        <div class="triangle"></div>
+        <svg xmlns="http://www.w3.org/2000/svg" 
+        viewBox="0 0 48 48" height="48px" width="48px" 
+        fill="#75FBFD">
+        <path d="M24,40q-2.4-1.9-5.2-2.95T13,36q-2.1,0-4.13,0.55T5,38.1q-1.05,0.55-2.03-0.05T2,36.3V12.2q0-0.55 0.27-1.05T3.1,10.4Q5.4,9.2 7.9,8.6T13,8q2.9,0 5.68,0.75T24,11V36.3q2.55-1.65 5.35-2.47T35,33q1.8,0 3.93,0.35T43,34.8V9.55q0.49,0.19 0.97,0.39T44.9,10.4q0.5,0.3 0.8,0.78T46,12.2V36.3q0,1.15-0.97,1.75T43,38.1q-1.85-1-3.88-1.55T35,36q-3,0-5.8,1.05T24,40Zm3-8.35V14L40,1V20.35L27,31.65ZM21,34.8V12.85q-1.7-0.95-3.95-1.4T13,11q-2.35,0-4.38,0.5T5,12.78V34.8q1.75-0.85 3.78-1.32T13.03,33t4.22,0.48T21,34.8Zm0,0V12.85V34.8Z"/></svg>
+    </div>
+
+</body>
+</html>

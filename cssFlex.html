@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS FLEX</title>
+    <style>
+        .flex-container{
+            display: flex;
+            background-color: #ddd;
+            border: 2px solid #ccc;
+            padding: 15px;
+            /* justify-content: center; */
+        }
+        .item{
+            width:100%;
+            height: 50px;
+            margin-right: 10px;
+            margin-bottom: 5px;
+            background-color: lightblue;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .inline-flex-container{
+            display: inline-flex;
+            vertical-align: middle;
+            background-color: #ddd;
+            border: 2px solid #ccc;
+            padding: 15px;
+        }
+        .container{
+            display: flex;
+            background-color: #ddd;
+            border: 1px solid black;
+            padding: 8px;
+            min-height: 55px;
+            max-height:200px;
+        }
+        .row {
+            flex-direction: row;
+        }
+        .row-reverse{
+            flex-direction: row-reverse;
+        }
+        .column{
+            flex-direction: column;
+            min-height: 200px;
+        }
+        .column-reverse{
+            flex-direction: column-reverse;
+            min-height: 200px;
+        }
+        .nowrap{
+            flex-wrap: nowrap;
+        }
+        .wrap-reverse{
+            flex-wrap: wrap-reverse;
+        }
+        .item-w{
+            width:20%;
+            background-color: lightblue;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 50px;
+            margin-right: 10px;
+            margin-bottom: 5px;
+        }
+        .wrap {
+          flex-wrap: wrap;
+        }
+        .row-nowrap{
+            flex-flow: row;
+            flex-wrap: nowrap;
+        }
+        .row-wrap{
+            flex-flow:row;
+            flex-wrap:wrap
+        }
+        .column-wrap{
+            flex-flow:column;
+            flex-wrap:wrap
+        }
+        .justify-content-start{
+            justify-content: flex-start;
+        }
+        .justify-content-end{
+            justify-content: flex-end;
+        }
+        .justify-content-center{
+            justify-content: center;
+        }
+        .justify-content-between{
+            justify-content: space-between;
+        }
+        .justify-content-around{
+            justify-content: space-around;
+        }
+        .justify-content-evenly{
+            justify-content: space-evenly;
+        }
+        .stretch{
+            align-items: stretch;
+        }
+        .flex-start{
+            align-items: flex-start;
+        }
+        .flex-end{        
+            align-items: flex-end;
+        }
+        .center{
+            align-items: center;
+        }
+        .baseline{
+            align-items: baseline;
+        }
+        .a-stretch{
+            display:flex;
+            flex-flow:row;
+            flex-wrap: wrap;
+            align-content: stretch;
+            background-color: pink;
+            height:300px;
+            width:700px;
+            border:1px solid black;
+        }
+        .af-start{
+            display:flex;
+            flex-flow:row;
+            flex-wrap: wrap;
+            align-content: flex-start;
+            background-color: rgb(246, 255, 192);
+            height:300px;
+            width:700px;
+            border:1px solid black;
+        }
+        .a-end{
+            display:flex;
+            flex-flow:row;
+            flex-wrap: wrap;
+            align-content: flex-end;
+            background-color: rgb(192, 211, 255);
+            height:300px;
+            width:700px;
+            border:1px solid black;
+        }
+        .a-center{
+            display:flex;
+            flex-flow:row;
+            flex-wrap: wrap;
+            align-content: center;
+            background-color: rgb(255, 219, 192);
+            height:300px;
+            width:700px;
+            border:1px solid black;
+        }
+        .as-between{
+            display:flex;
+            flex-direction:column;
+            flex-wrap: wrap;
+            align-content: space-between;
+            background-color: rgb(192, 248, 255);
+            height:300px;
+            width:700px;
+            border:1px solid black;
+        }
+        .as-around{
+            display:flex;
+            flex-flow:row;
+            flex-wrap: wrap;
+            align-content: space-around;
+            background-color: rgb(242, 192, 255);
+            height:300px;
+            width:700px;
+            border:1px solid black;
+        }
+        .gap{
+            gap: 20px;
+        }
+        .gap_2{
+            gap:15%;
+        }
+        .row-gap{
+            display:flex;
+            flex-flow:row;
+            flex-wrap: wrap;
+            row-gap: 30px;
+            background-color: rgb(255, 180, 184);
+            width: 300px;
+            height:200px;
+        }
+        .row-gap-p{
+            display:flex;
+            flex-flow:row;
+            flex-wrap: wrap;
+            row-gap: 10%;
+            background-color: rgb(255, 180, 184);
+            width: 300px;
+            height:200px;
+        }
+        .row-gap-f{
+            display:flex;
+            flex-flow:row;
+            flex-wrap: wrap;
+            row-gap: 6em;
+            background-color: rgb(255, 180, 184);
+            width: 300px;
+            height:200px;
+        }
+        .column-gap{
+            display:flex;
+            flex-flow:row;
+            flex-wrap: wrap;
+            column-gap: 30px;
+            background-color: rgb(255, 180, 184);
+            width: 300px;
+            height:200px;
+        }
+
+        .column-gap-p{
+            display:flex;
+            flex-flow:row;
+            flex-wrap: wrap;
+            column-gap: 10%;
+            background-color: rgb(255, 180, 184);
+            width: 300px;
+            height:200px;
+        }
+
+        .column-gap-f{
+            display:flex;
+            flex-flow:column;
+            flex-wrap: wrap;
+            column-gap: 3em;
+            background-color: rgb(255, 180, 184);
+            width: 300px;
+            height:200px;
+        }
+
+    </style>
+</head>
+<body>
+    <!--Display Flex Block Container-->
+    <h2>Display: flex</h2>
+    <p>Block level container</p>
+    <div class="flex-container">
+        <div class="item">Content 1</div>
+        <div class="item">Content 2</div>
+        <div class="item">Content 3</div>
+    </div>
+    
+    <!--Inline Flex Container-->
+    <h2>Inline Flex Container</h2>
+    <p>Takes width as that of content</p>
+    <div class="inline-flex-container">
+        <div class="item">A</div>
+        <div class="item">B</div>
+        <div class="item">C</div>
+    </div>
+
+    <!--FLEX DIRECTIONS-->
+    <!--left to right-->
+    <h3>Row-Left to Right</h3>
+    <div class="container row">
+        <div class="item">Content 1</div>
+        <div class="item">Content 2</div>
+        <div class="item">Content 3</div>
+    </div>
+
+    <!--right to left-->
+    <h3>Row-Right to Left</h3>
+    <div class="container row-reverse">
+        <div class="item">A</div>
+        <div class="item">B</div>
+        <div class="item">C</div>
+    </div>
+
+    <!--top to bottom-->
+    <h3>Column-Top to Bottom</h3>
+    <div class="container column">
+        <div class="item">Content 1</div>
+        <div class="item">Content 2</div>
+        <div class="item">Content 3</div>
+    </div>
+
+    <!--top to bottom-->
+    <h3>Column-Top to Bottom</h3>
+    <div class="container column-reverse">
+        <div class="item">Content 1</div>
+        <div class="item">Content 2</div>
+        <div class="item">Content 3</div>
+    </div>
+
+    <!--FLEX WRAP EXAMPLES-->
+    <h3>1. No Wrap Default</h3>
+    <div class="container nowrap">
+        <div class="item ">Content 1</div>
+        <div class="item ">Content 2</div>
+        <div class="item ">Content 3</div>
+        <div class="item ">Content 4</div>
+        <div class="item ">Content 5</div>
+        <div class="item ">Content 6</div>
+        <div class="item ">Content 7</div>
+        <div class="item ">Content 8</div>
+        <div class="item ">Content 9</div>
+        <div class="item ">Content 10</div>
+        <div class="item ">Content 11</div>
+        <div class="item ">Content 12</div>
+    </div>
+    <p>All boxes aligned in same line; takes up next line when content-boxes overflow</p>
+
+    <h3>2. Wrap</h3>
+    <div class="container wrap">
+        <div class="item-w ">Content 1</div>
+        <div class="item-w ">Content 2</div>
+        <div class="item-w ">Content 3</div>
+        <div class="item-w ">Content 4</div>
+        <div class="item-w ">Content 5</div>
+        <div class="item-w ">Content 6</div>
+        <div class="item-w ">Content 7</div>
+        <div class="item-w ">Content 8</div>
+        <div class="item-w ">Content 9</div>
+        <div class="item-w ">Content 10</div>
+        <div class="item-w ">Content 11</div>
+        <div class="item-w ">Content 12</div>
+    </div>
+    <p>When space is less boxes get shift to next line</p>
+
+    <h3>3. Wrap Reverse</h3>
+    <div class="container wrap-reverse">
+        <div class="item-w">Content 1</div>
+        <div class="item-w">Content 2</div>
+        <div class="item-w">Content 3</div>
+        <div class="item-w">Content 4</div>
+        <div class="item-w">Content 5</div>
+        <div class="item-w">Content 6</div>
+        <div class="item-w">Content 7</div>
+        <div class="item-w">Content 8</div>
+        <div class="item-w">Content 9</div>
+        <div class="item-w">Content 10</div>
+        <div class="item-w">Content 11</div>
+        <div class="item-w">Content 12</div>
+    </div>
+    <p>Items get wrapped in an upper line or upper side of div</p>
+
+    <!--Flex-flow Examples-->
+    <!--flex-flow -- ROW - no-wrap -->
+    <h3>Flex-Flow Row No-Wrap Examples</h3>
+    <div class="container row-nowrap">
+        <div class="item">Content 1</div>
+        <div class="item">Content 2</div>
+        <div class="item">Content 3</div>
+        <div class="item">Content 4</div>
+        <div class="item">Content 5</div>
+        <div class="item">Content 6</div>
+    </div>
+    <!--flex-flow -- ROW - wrap -->
+    <h3>Flex-Flow Row Wrap Examples</h3>
+    <div class="container row-wrap">
+        <div class="item-w">Content 1</div>
+        <div class="item-w">Content 2</div>
+        <div class="item-w">Content 3</div>
+        <div class="item-w">Content 4</div>
+        <div class="item-w">Content 5</div>
+        <div class="item-w">Content 6</div>
+    </div>
+    <!--flex-flow -- Column - wrap -->
+    <h3>Flex-Flow Column Wrap Examples</h3>
+    <div class="container column-wrap">
+        <div class="item-w">Content 1</div>
+        <div class="item-w">Content 2</div>
+        <div class="item-w">Content 3</div>
+        <div class="item-w">Content 4</div>
+        <div class="item-w">Content 5</div>
+        <div class="item-w">Content 6</div>
+    </div>
+
+    <!--JUSTIFY CONTENT-->
+    <h2>Justify Content</h2>
+    <h3>Flex-Start</h3>
+    <div class="container justify-content-start">
+        <div class="item-w">Content 1</div>
+        <div class="item-w">Content 2</div>
+        <div class="item-w">Content 3</div>
+    </div>
+    <h3>Flex-End</h3>
+    <div class="container justify-content-end">
+        <div class="item-w">Content 1</div>
+        <div class="item-w">Content 2</div>
+        <div class="item-w">Content 3</div>
+    </div>
+    <h3>Center</h3>
+    <div class="container justify-content-center">
+        <div class="item-w">Content 1</div>
+        <div class="item-w">Content 2</div>
+        <div class="item-w">Content 3</div>
+    </div>
+    <h3>Space Between</h3>
+    <div class="container justify-content-between">
+        <div class="item-w">Content 1</div>
+        <div class="item-w">Content 2</div>
+        <div class="item-w">Content 3</div>
+    </div>
+    <h3>Space Around</h3>
+    <div class="container justify-content-around">
+        <div class="item-w">Content 1</div>
+        <div class="item-w">Content 2</div>
+        <div class="item-w">Content 3</div>
+    </div>
+    <h3>Space Evenly</h3>
+    <div class="container justify-content-evenly">
+        <div class="item-w">Content 1</div>
+        <div class="item-w">Content 2</div>
+        <div class="item-w">Content 3</div>
+    </div>
+
+    <!--Align Items-->
+    <h2>Align - Items</h2>
+    <h3>Stretch (default)</h3>
+    <div class="container stretch">
+        <div class="item-w" style="">A</div>
+        <div class="item-w" style="">B</div>
+        <div class="item-w" style="">C</div>
+    </div>
+    <h3>Flex-start (top)</h3>
+    <div class="container flex-start">
+        <div class="item-w" style="height:fit-content">A</div>
+        <div class="item-w" style="height:fit-content">B</div>
+        <div class="item-w" style="height:fit-content">C</div>
+    </div>
+    <h3>Flex-end (bottom)</h3>
+    <div class="container flex-end">
+        <div class="item-w" style="height:fit-content">A</div>
+        <div class="item-w" style="height:fit-content">B</div>
+        <div class="item-w" style="height:fit-content">C</div>
+    </div>
+    <h3>Center (vertically center)</h3>
+    <div class="container center">
+        <div class="item-w" style="height:fit-content">A</div>
+        <div class="item-w" style="height:fit-content">B</div>
+        <div class="item-w" style="height:fit-content">C</div>
+    </div>
+    <h3>Baseline (Text baseline Align)</h3>
+    <div class="container baseline">
+        <div class="item-w" style="height:fit-content">A</div>
+        <div class="item-w" style="height:fit-content">B</div>
+        <div class="item-w" style="height:fit-content">C</div>
+    </div>
+
+    <!--Align Content-->
+    <h2>Align Content Property</h2>
+    <h3>2. align-content stretch by default</h3>
+    <div class="a-stretch">
+        <div class="item-w" >A</div>
+        <div class="item-w" >B</div>
+        <div class="item-w" >C</div>
+    </div>
+    
+    <h3>3. align-content flex-start</h3>
+    <div class="af-start">
+        <div class="item-w" >A</div>
+        <div class="item-w" >B</div>
+        <div class="item-w" >C</div>
+    </div>
+    <h3>4. align-content flex-end</h3>
+    <div class="a-end">
+        <div class="item-w" >A</div>
+        <div class="item-w" >B</div>
+        <div class="item-w" >C</div>
+    </div>
+    <h3>5. align-content center</h3>
+    <div class="a-center">
+        <div class="item-w" >A</div>
+        <div class="item-w" >B</div>
+        <div class="item-w" >C</div>
+    </div>
+    <h3>6. align-content space-between</h3>
+    <div class="as-between">
+        <div class="item-w" >A</div>
+        <div class="item-w" >B</div>
+        <div class="item-w" >C</div>
+    </div>
+    <h3>1. align-content space-around</h3>
+    <div class="as-around">
+        <div class="item-w" >A</div>
+        <div class="item-w" >B</div>
+        <div class="item-w" >C</div>
+    </div>
+
+    <!--Column/Row Gap Example-->
+    <h2>Column/Row Gap Example</h2>
+    <h3>1. Gap Row+Column same</h3>
+    <div class="container gap">
+        <div class="item-w" >A</div>
+        <div class="item-w" >B</div>
+        <div class="item-w" >C</div>
+    </div>
+    <h3>2. Gap Percentage</h3>
+    <div class="container gap_2">
+        <div class="item-w" >A</div>
+        <div class="item-w" >B</div>
+        <div class="item-w" >C</div>
+    </div>
+    <!--Row Gap Example-->
+    <h3>3. Row-Gap Pixels</h3>
+    <div class="row-gap">
+        <div class="item-w" >A</div>
+        <div class="item-w" >B</div>
+        <div class="item-w" >C</div>
+        <div class="item-w" >D</div>
+        <div class="item-w" >A</div>
+        <div class="item-w" >B</div>
+        <div class="item-w" >C</div>
+        <div class="item-w" >D</div>
+    </div>
+    <h3>3. Row-Gap Percent (Parent height percent)</h3>
+    <div class="row-gap-p">
+        <div class="item" >A</div>
+        <div class="item" >B</div>
+    </div>
+    <h3>3. Row-Gap (em - font-size multiple)</h3>
+    <div class="row-gap-f">
+        <div class="item" >A</div>
+        <div class="item" >B</div>
+    </div>
+    <!--Column Gap Example-->
+    <h3>Column Gap - Fixed Pixels</h3>
+    <div class="column-gap">
+        <div class="item-w" >A</div>
+        <div class="item-w" >B</div>
+        <div class="item-w" >C</div>
+        <div class="item-w" >D</div>
+        <div class="item-w" >A</div>
+        <div class="item-w" >B</div>
+        <div class="item-w" >C</div>
+        <div class="item-w" >D</div>
+    </div>
+    <h3>Column Gap - Percent - Parent width Percent</h3>
+    <div class="column-gap-p">
+        <div class="item-w" >A</div>
+        <div class="item-w" >B</div>
+        <div class="item-w" >C</div>
+        <div class="item-w" >D</div>
+        <div class="item-w" >A</div>
+        <div class="item-w" >B</div>
+        <div class="item-w" >C</div>
+        <div class="item-w" >D</div>
+    </div>
+    <h3>Column Gap - (em)Font-size Multiple</h3>
+    <div class="column-gap-f">
+        <div class="item-w" >A</div>
+        <div class="item-w" >B</div>
+        <div class="item-w" >C</div>
+        <div class="item-w" >D</div>
+        <div class="item-w" >A</div>
+        <div class="item-w" >B</div>
+        <div class="item-w" >C</div>
+        <div class="item-w" >D</div>
+    </div>
+
+
+</body>
+</html>

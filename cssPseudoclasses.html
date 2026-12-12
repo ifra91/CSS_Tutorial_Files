@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS-Pseudo-classes</title>
+</head>
+<style>
+    button:hover{
+        background-color: blue;
+        color: white;
+    }
+    input:focus{
+        border: 2px solid rgb(31, 54, 227);
+        /* border-color: rgb(255, 235, 18); */
+        background-color: rgb(160, 192, 234);
+    }
+    a:active{
+        color:rgb(226, 227, 245);
+        background-color: rgb(43, 57, 184);
+    }
+    a:visited{
+        /* color:rgb(218, 232, 94); */
+    }
+    input:checked{
+        background-color: yellow;
+        accent-color: orange;
+    }
+    input:disabled{
+        background: #ccc;
+    }
+    li:nth-child(2){
+        color:blueviolet;
+    }
+    p:first-child{
+        color:red;
+    }
+    p:last-child{
+        color:rgb(255, 132, 0);
+    }
+    p:not(special){
+        color:rgb(0, 76, 255);
+    }
+
+    .btn:active{
+        color: white;
+        background-color: black;
+    }
+    a:visited{
+        color: rgb(172, 255, 99);
+        background-color: black;
+    }
+    /* <!--::before--> */
+
+    .main-div p:first-child::before{
+        content: "Welcome! ";
+    }
+    /* ::after */
+    .main-div p:nth-child(2)::after{
+        content:"Task Completed";
+    }
+    .main-div p:nth-child(3)::first-letter{
+        color:red;
+        font-size: 40px;
+    }
+    .main-div p:nth-child(4)::first-line{
+    color:blue;
+    }
+    .main-div p:nth-child(4)::selection{
+    background: yellow;
+    }
+    .main-div input::placeholder{
+    color:red;
+    }
+    .main-div li::marker{
+        color: red;
+    }
+    .main-div dialog::backdrop{
+        background: black;
+    }
+</style>
+
+<body>
+    <h1>Pseudo-classes</h1>
+    <button>Hover </button>
+    <br>
+    <label>First name</label>
+    <input type="text" placeholder="enter you firstname" />
+    <br>
+    <a href="#">Email Link</a>
+    <br>
+
+    <input type="checkbox"/>Input Checked
+
+    <br>
+
+    <input type="text" disabled>
+
+    <!--n-th Child-->
+    <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JS</li>
+        <li>REACT JS</li>
+        <li>Node</li>
+    </ul>
+    
+    <!--First-Child-->
+    <div>
+        <p>First</p>
+        <p>Second</p>
+    </div>
+
+    <!--:not-->
+    <p>HTML</p>
+    <p class="special">CSS</p>
+    <p>JS</p>
+
+    <br>
+    <!--active-->
+    <button class="btn">Active Class</button>
+
+    <!--visited-->
+    <a href="#">Google</a>
+
+    <hr><hr>
+    <!--Pseudo-elements-->
+    <h2>Pseudo-Elements</h2>
+    <div class="main-div">
+        <p>Hello Student</p>
+        <p>Work Assigned:</p>
+        <p>Fullstack Guru</p>
+        <p>Fullstack Guru provides training in MERN stack python and AI</p>
+        <p>Selection Pseudo Element</p> 
+        <input placeholder="Enter Name" />
+        <ul>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JS</li>
+        </ul>
+        <dialog open>Hello Student</dialog>
+    </div>
+
+
+
+</body>
+</html>
